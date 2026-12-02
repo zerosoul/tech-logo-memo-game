@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import GithubIcons from './GithubIcons';
 
 import ProductHunt from './ProductHunt';
+import DongDongPark from './DongDongPark';
 import { connect } from 'react-redux';
 
 const Wrapper = styled.footer`
@@ -27,6 +28,13 @@ const Wrapper = styled.footer`
     font-size: 0.6rem;
     margin-bottom: 0.6rem;
   }
+  .ddp {
+    font-size: 0.7rem;
+    margin-bottom: 0.6rem;
+    a {
+      color: #fff;
+    }
+  }
   h3 {
     a {
       color: #fff;
@@ -35,7 +43,7 @@ const Wrapper = styled.footer`
     font-size: 0.5rem;
   }
 `;
-const Footer = ({ lang }) => {
+const Footer = ({ lang, locale }) => {
   return (
     <Wrapper>
       <ProductHunt />
@@ -54,6 +62,7 @@ const Footer = ({ lang }) => {
           Brainymo
         </a>
       </h2>
+      <DongDongPark lang={locale == 'zh' ? 'zh' : 'en'} className="ddp" />
       <h3>
         <a rel="noopener noreferrer" target="_blank" href="http://www.beian.miit.gov.cn/">
           京ICP备16015459号-1
@@ -62,7 +71,7 @@ const Footer = ({ lang }) => {
     </Wrapper>
   );
 };
-const mapStateToProps = ({ lang }) => {
-  return { lang };
+const mapStateToProps = ({ lang, locale }) => {
+  return { lang, locale };
 };
 export default connect(mapStateToProps)(Footer);
